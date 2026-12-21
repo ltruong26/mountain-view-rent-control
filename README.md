@@ -51,14 +51,15 @@ In November 2016, Mountain View voters approved **Measure V**, which capped annu
 
 **Sample:** Mountain View vs. Palo Alto, Redwood City, San Mateo, Santa Clara, and Sunnyvale, May 2015 – December 2019 (56 months). The window ends before California's statewide rent cap (AB 1482) and COVID-19.
 
-**Files included**
+**Files included** (data cleaning pipeline)
 
-| File | Contents |
-|---|---|
-| `zori_mountain_view_snapshot.csv` | Zillow rent index for the 10 candidate cities, January 2015 – November 2026 (downloaded December 2026) |
-| `rent_panel.csv` | Cleaned analysis panel used in the models: 6 cities × 56 months |
+| Stage | File | Contents |
+|---|---|---|
+| 1. Raw | `City_zori_uc_sfrcondomfr_sm_month.csv` | Full Zillow city-level file, 4,056 US cities, wide format (downloaded December 2026) |
+| 2. Filtered | `zori_mountain_view_snapshot.csv` | The 10 candidate Bay Area cities |
+| 3. Clean panel | `rent_panel.csv` | Long format, gaps interpolated, balanced 6 cities × 56 months, with log rent and DiD variables |
 
-The notebook downloads the full Zillow file automatically. The snapshot is kept as a backup in case Zillow's link changes. Source: Zillow Observed Rent Index.
+Source: Zillow Observed Rent Index. Cleaning steps are in Section 5 of the notebook.
 
 ## Limitations
 
@@ -78,10 +79,11 @@ jupyter notebook Mountain_View_Rent_Control.ipynb
 ## Repository structure
 
 ```
-├── Mountain_View_Rent_Control.ipynb   # full analysis with outputs
-├── zori_mountain_view_snapshot.csv    # Zillow data, 10 cities (backup)
-├── rent_panel.csv                     # cleaned analysis panel
-├── figures/                           # key figures used in this README
+├── Mountain_View_Rent_Control.ipynb       # full analysis with outputs
+├── City_zori_uc_sfrcondomfr_sm_month.csv  # 1. raw Zillow file
+├── zori_mountain_view_snapshot.csv        # 2. filtered to 10 cities
+├── rent_panel.csv                         # 3. clean analysis panel
+├── figures/                               # key figures used in this README
 ├── requirements.txt
 └── README.md
 ```
