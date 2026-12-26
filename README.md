@@ -1,6 +1,6 @@
 # Does Rent Control Change Market Rents? Evidence from Mountain View's Measure V
 
-**Lisa Truong** · M.A. Applied Economics, San José State University
+**Lisa Truong** · San José State University
 
 Difference-in-differences, autocorrelation diagnostics, and ARIMA forecasting applied to Mountain View, California's 2016 rent control law, using monthly Zillow rent data.
 
